@@ -1,0 +1,70 @@
+:root {
+  color-scheme: light dark;
+}
+
+body {
+  background-color: var(--bs-body-bg);
+  color: var(--bs-body-color);
+  min-height: 100vh;
+}
+
+.navbar {
+  background: linear-gradient(135deg, #0d6efd, #6610f2);
+}
+
+.navbar .navbar-brand {
+  color: #fff;
+  font-weight: 600;
+}
+
+.notes-list {
+  max-height: calc(100vh - 260px);
+  overflow-y: auto;
+}
+
+.note-item {
+  padding: 1rem;
+  border-bottom: 1px solid var(--bs-border-color);
+  cursor: pointer;
+  transition: background-color 0.2s ease-in-out;
+}
+
+.note-item:hover,
+.note-item.active {
+  background-color: rgba(13, 110, 253, 0.1);
+}
+
+.note-title {
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.note-snippet {
+  font-size: 0.9rem;
+  color: var(--bs-secondary-color);
+}
+
+.note-date {
+  font-size: 0.8rem;
+  color: var(--bs-tertiary-color);
+}
+
+.card {
+  border: none;
+  border-radius: 1rem;
+}
+
+.card-body {
+  border-radius: 1rem;
+}
+
+#note-form textarea {
+  resize: vertical;
+  min-height: 200px;
+}
+
+@media (max-width: 992px) {
+  .notes-list {
+    max-height: 300px;
+  }
+}

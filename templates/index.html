@@ -1,0 +1,58 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="container-fluid py-4">
+  <div class="row g-4">
+    <div class="col-12 col-lg-4">
+      <div class="card shadow-sm h-100">
+        <div class="card-body p-0">
+          <div class="border-bottom p-3 d-flex align-items-center justify-content-between">
+            <h5 class="mb-0">Notes</h5>
+            <button id="toggle-mode" class="btn btn-sm btn-outline-secondary" type="button">Toggle Mode</button>
+          </div>
+          <div class="p-3 border-bottom">
+            <div class="input-group">
+              <input id="search-input" type="search" class="form-control" placeholder="Search notes..." value="{{ search }}" />
+              <button id="search-btn" class="btn btn-outline-primary" type="button">Search</button>
+            </div>
+          </div>
+          <div class="notes-list" id="notes-list">
+            <!-- Notes list populated via JS -->
+          </div>
+          <div class="p-3 border-top text-end">
+            <button id="add-note" class="btn btn-primary">Add Note</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-lg-8">
+      <div class="card shadow-sm h-100">
+        <div class="card-body">
+          <form id="note-form" class="d-flex flex-column h-100" data-note-id="">
+            <div class="mb-3">
+              <label for="title" class="form-label">Title</label>
+              <input type="text" class="form-control" id="title" name="title" required />
+            </div>
+            <div class="mb-3 flex-grow-1 d-flex flex-column">
+              <label for="content" class="form-label">Content</label>
+              <textarea class="form-control flex-grow-1" id="content" name="content" rows="10" required></textarea>
+            </div>
+            <div class="d-flex justify-content-between align-items-center mt-auto">
+              <div class="text-muted" id="note-timestamp"></div>
+              <div class="btn-group">
+                <button type="submit" class="btn btn-success">Save Note</button>
+                <button type="button" class="btn btn-outline-danger" id="delete-note">Delete</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  window.initialNotes = {{ notes_data|safe }};
+  window.searchTerm = {{ search|tojson }};
+</script>
+{% endblock %}
